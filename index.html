@@ -28,7 +28,7 @@ label{display:grid;gap:6px;min-width:0;font-size:14px;color:#486073}label>*{widt
 @media(max-width:825px){.grid{grid-template-columns:1fr}.art{opacity:.55}.searchbox{width:90%;min-width:0}.section{flex-wrap:wrap}.hero p{max-width:70%}.smallhide{display:none}.diagram{height:145px}}
 @media(max-width:600px){header{height:57px;padding:0 12px}header .row{gap:8px}#page{padding:14px 12px 35px}.hero{padding:20px 15px}.hero p{font-size:13px;max-width:67%;margin-bottom:14px}.hero h1{font-size:25px}.hero p b{font-size:14px}.art{height:64%;top:-6%;width:60%;right:-16%;opacity:.82}.searchbox{width:100%;gap:2px;padding:4px}.searchbox .pri{padding:9px 11px;font-size:14px}.searchbox>svg,.searchbox .pri svg,.hid{display:none}.searchbox input{font-size:14px;padding-left:7px}.quick{gap:6px}.quick button{padding:3px 10px}.section{margin:18px 0 12px}h2{font-size:19px}h3{font-size:16px}.card{padding:16px}.diagram{height:113px}.parts{gap:5px}.parts button{font-size:12px;flex-wrap:wrap}.parts button i{display:none}.chart{grid-template-columns:41% 1fr}.ring strong{font-size:19px}.row,.flex{gap:7px}.metric b{font-size:21px}.fields{grid-template-columns:1fr 1fr}.spread{flex-wrap:wrap}.tabset button{padding:5px 9px;font-size:13px}button{padding:8px 10px}.metric div{font-size:13px}.confidence{gap:8px;font-size:13px}.item .row{flex-wrap:wrap}#body{padding:14px}.barrow{gap:6px}}
 @media print{aside,header,.hero,button,#toast{display:none!important}main{margin:0}.card{break-inside:avoid}.grid{display:block}.card{margin-bottom:15px}.ring{print-color-adjust:exact}}
-</style></head><body><div class="veil" onclick="menu()"></div><aside id="side"></aside><main><header id="topbar"></header><div id="page"></div></main><dialog id="dialog"><div id="modalhead" class="spread"></div><div id="body"></div></dialog><div id="toast"></div><input hidden type="file" id="file">
+.intake{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:13px 0 0}.intake button{padding:6px 11px;font-size:13px}.intake small{color:#426967}.intake .link{background:transparent}.rawline,.piece code,.rawcell{font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere;white-space:normal}.rawline{padding:10px 12px;background:#f4f7fa;border-radius:9px;color:#425977;max-height:96px;overflow:auto;margin:10px 0}.rawcell{min-width:80px;max-width:235px}.piecewrap{display:grid;gap:8px;margin:12px 0}.piece{padding:9px 13px 10px;border-left:3px solid #00887c;background:#f2faf9;border-radius:4px 10px 10px 4px;font-size:13px;color:#4f6578;overflow-wrap:anywhere}.piece strong{color:#007e71}.piece .link{padding:2px 4px;font-size:13px}.p1{border-color:#3675ce;background:#f2f6fd}.p1 strong,.p1 .link{color:#2457a5}.p2{border-color:#8755b1;background:#f8f5fc}.p2 strong,.p2 .link{color:#754599}.piece code{display:block;margin:4px 0;color:#213952}.molbox{overflow:auto;margin-top:10px;background:#fbfcff;border:1px solid var(--b);border-radius:12px}.molbox svg{display:block;width:100%;max-height:225px}.molset{max-height:170px;overflow:auto}.outside{color:#006f68;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}.vnav{margin:8px 0 18px}.vnav .tabset{padding:5px}.vnav button{font-weight:600;padding:8px 16px}.card+.card{margin-top:14px}.grid>.card+.card,.stack>.card+.card{margin-top:0}.card,.grid>*{min-width:0}label select{max-width:100%}.flex{flex-wrap:wrap}.piece .spread{gap:4px;flex-wrap:wrap}.hero .quick{margin-top:14px}@media(max-width:700px){.intake small{width:100%}.vnav button{font-size:13px;padding:5px 8px}.piece{padding:7px 10px}.rawcell{max-width:150px}}.piecebtn{background:none;border:0;display:flex;justify-content:space-between;width:100%;padding:3px 0;white-space:normal;text-align:left;min-width:0;gap:8px}.piecebtn strong{overflow-wrap:anywhere;min-width:0}.piecebtn span{white-space:nowrap;font-size:12px;color:#00675d}.piecebtn:hover{background:#fff9;text-decoration:underline}.piecebtn:hover span{color:var(--t)}</style></head><body><div class="veil" onclick="menu()"></div><aside id="side"></aside><main><header id="topbar"></header><div id="page"></div></main><dialog id="dialog"><div id="modalhead" class="spread"></div><div id="body"></div></dialog><div id="toast"></div><input hidden type="file" id="file">
 <script>
 'use strict';
 const $=id=>document.getElementById(id),h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),val=id=>$(id)?.value.trim()||'',num=x=>x!==''&&x!=null&&Number.isFinite(+x)?+x:null,f=(x,n=1)=>x==null?'—':(+x).toFixed(n),pad=(n,l=2)=>String(n).padStart(l,'0'),sum=a=>a.reduce((x,y)=>x+y,0),fmt=x=>x==null?'—':(+x).toLocaleString('en-US',{maximumFractionDigits:4})
@@ -68,8 +68,8 @@ let cur=sims[247],page=0,organ=1,mode=0,src=0,route='全部途径',pn=1,q='',flt
 const navs=['智能筛选','脂质结构库','专利库','实验工作台','器官靶向榜','反馈与校准','AI 模型接入','使用说明'],icons=['home','db','pat','flask','chart','clock','chip','help']
 function shell(){
 $('side').innerHTML=`<div class="brand"><svg viewBox="0 0 38 40"><path d="M19 4L34 13V28L19 36L4 28V12Z" fill="none" stroke="#008e85" stroke-width="3"/><path d="M4 12L19 21L34 13M19 21V36" fill="none" stroke="#008e85" stroke-width="3"/>${[[19,4],[34,13],[19,21],[4,28],[19,36]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4.2" fill="${i%2?'#24b7a8':'#007f79'}"/>`).join('')}</svg>LipidScope</div><nav>${navs.slice(0,6).map((t,i)=>(i===0?'<small>工作空间</small>':i===3?'<small>实验与分析</small>':'')+b(t,`go(${i})`,page===i?'on':'',icons[i])).join('')}</nav><div class="bot">${b(navs[6],'go(6)',page===6?'on':'','chip')}${b(navs[7],'go(7)',page===7?'on':'','help')}<div class="profile"><div class="av">LS</div><div><b>个人工作区</b><br><small>${localOK?'本地存储':'临时会话'}</small></div></div></div>`
-$('topbar').innerHTML=`<div class="row">${b('','menu()','plain menu','menu')}<span class="muted smallhide">AI 脂质筛选系统</span><i class="smallhide">/</i><b>${navs[page]}</b></div><div class="row"><span class="tag"><i class="dot"></i>演示环境</span>${b('数据管理','manage()','','config')}</div>`}
-function go(i){closeBox();page=i;pn=1;q='';flt=0;document.body.classList.remove('open');render();window.scrollTo(0,0)}
+$('topbar').innerHTML=`<div class="row">${b('','menu()','plain menu','menu')}<span class="muted smallhide">AI 脂质筛选系统</span><i class="smallhide">/</i><b>${navs[page]}</b></div><div class="row"><span class="tag"><i class="dot"></i>${cur.n?"演示数据":"本机工作区"} · 2.0</span>${b('数据管理','manage()','','config')}</div>`}
+function go(i){closeBox();patTab=0;rankPage=0;page=i;pn=1;q='';flt=0;document.body.classList.remove('open');render();window.scrollTo(0,0)}
 function render(){shell();$('page').innerHTML=[home,library,patents,lab,ranking,feedback,settings,help][page]()}
 function view(id){cur=find(id)||cur;runid='';stage=0;go(0)}
 function rankFor(i){organ=i;mode=0;src=cur.n?0:1;route='全部途径';go(4)}
@@ -79,14 +79,13 @@ let links=[[0,1],[1,2],[1,3],[3,4],[4,5],[5,6],[6,2],[6,7],[7,8],[8,9],[9,10],[1
 return `<svg class="art" viewBox="0 0 530 280" preserveAspectRatio="xMidYMid meet"><defs>${[['#a2fcf1','#13b6ad','#007875','#00a59c'],['#ffffff','#e8f8fc','#8ab6c3','#d6e9ef'],['#b1e2ec','#467e96','#164357','#41788b']].map((r,i)=>`<radialGradient id="g${i}" cx=".32" cy=".22" r=".84"><stop stop-color="${r[0]}"/><stop offset=".39" stop-color="${r[1]}"/><stop offset=".82" stop-color="${r[2]}"/><stop offset="1" stop-color="${r[3]}"/></radialGradient>`).join('')}<filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#145e73" flood-opacity=".18"/></filter><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#369294" opacity=".21"/></pattern></defs><rect width="530" height="280" fill="url(#dots)"/><g stroke="#fff" fill="none" opacity=".75"><ellipse cx="302" cy="139" rx="275" ry="101" transform="rotate(-15 302 139)"/><ellipse cx="300" cy="135" rx="240" ry="130" transform="rotate(23 300 135)"/></g><g filter="url(#shadow)">${links.map(([a,b])=>{let [x,y]=nodes[a],[u,v]=nodes[b];return ['#6ba6af','#bae4e6','#f7ffff'].map((c,i)=>`<line x1="${x}" y1="${y-i}" x2="${u}" y2="${v-i}" stroke="${c}" stroke-width="${[9,6,2][i]}"/>`).join('')}).join('')}${nodes.map(([x,y,r,g])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#g${g})"/><ellipse cx="${x-r*.32}" cy="${y-r*.48}" rx="${r*.25}" ry="${r*.12}" fill="white" opacity=".52" transform="rotate(-30 ${x-r*.32} ${y-r*.48})"/>`).join('')}</g></svg>`}
 
 
-function sketch(d){
+function demoSketch(d){
 if(!d.n)return `<div class="notice chunk" style="max-height:130px;overflow:auto">${h(d.raw)}</div>`
 let [a,j,k]=d.parts.map(x=>+x.slice(1)),color=['#008b80','#5579ce','#9260ca']
 function seg(i,p){return `<path d="${p}" fill="none" stroke="${color[i]}" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>`}
 function atom(t,x,y,i){return `<circle cx="${x}" cy="${y}" r="9" fill="#fff"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="${color[i]}" font-size="16" font-weight="600">${t}</text>`}
 return `<svg viewBox="0 0 465 133" class="diagram" aria-label="三段结构示意，非化学式">${seg(0,'M19 66L33 43H60L74 66L60 89H33Z M74 66l23 -14 24 14 23 -14 23 14'+(a%2?' M33 43L21 23':' M33 89L21 110'))}${atom('N',74,66,0)}${atom(a%3?'O':'N',19,66,0)}${seg(1,'M167 66l19 -12 22 12 22 -12M208 66v24l22 12 22 -13 22 13M230 54l22 -13 22 13M250 40v-23M254 40v-23M228 103v22M232 103v22')}${atom('O',252,13,1)}${atom('O',230,128,1)}${atom(j%2?'O':'N',186,54,1)}${atom('O',274,54,1)}${atom('O',252,89,1)}${[0,1].map(i=>seg(2,'M'+(i?274:283)+' '+(i?102:49)+Array.from({length:7+(k+i)%3},(_,t)=>'l19 '+(t%2?12:-12)).join('')+(k%2&&!i?' M340 37l0 -22':''))).join('')}</svg>`}
-function parts(d){return '<div class="parts">'+d.parts.map((s,i)=>`<button class="${['tag','tag blue','tag purple'][i]}" onclick="structure()"><i></i>${['头基','Linker','尾链'][i]} <b>${h(s.length>8?s.slice(0,7)+'…':s)}</b></button>`).join('')+'</div>'}
-function structure(){modal(cur.id+' · 结构明细',sketch(cur)+`<p>${cur.n?'虚构片段编号和示意图，仅展示拆分方式。':'按文本规则初分，可手工核对后更正。'}</p><pre>${h(cur.raw)}</pre>`+(cur.n?parts(cur):partFields(cur.parts))+row(b('复制原文','copyRaw()','','copy'),cur.n?'':b('保存拆分','updateParts()','pri')))}
+
 function copyRaw(){navigator.clipboard.writeText(cur.raw).then(()=>toast('已复制结构文本')).catch(()=>toast('请选中原文手动复制'))}
 function dist(d){
 let n=d.n;if(!n)return null
@@ -99,7 +98,7 @@ function nearest(d){
 let set=d.n?sims.filter(t=>t.n%11===0):db.items.filter(t=>db.runs.some(r=>r.id===t.id&&score(r).status==='完成'))
 function sim(a,b){if(!a||!b||a==='待确认'||b==='待确认')return 0;if(a===b)return 1;if(d.n)return Math.max(0,1-Math.abs(+a.slice(1)-(+b.slice(1)))/12);let seq=s=>new Set(Array.from(s,(_,i)=>s.slice(i,i+2))),x=seq(a),y=seq(b);return 2*[...x].filter(t=>y.has(t)).length/(x.size+y.size)}
 return set.map(t=>{let v=d.parts.map((x,i)=>sim(x,t.parts[i]));return {d:t,v,s:sum(v)*100/3}}).sort((a,b)=>b.s-a.s).slice(0,5)}
-function similar(){let a=nearest(cur);modal('结构相似度与预测准确率',note('头基、Linker、尾链各占 1/3。演示库按虚构片段编号的距离计算，本地库按相邻字符重叠率计算。相似度只提示参考范围，即便完全相同也不能证明预测准确。')+table(['参考结构','头基','Linker','尾链','相似度'],a.map(x=>[b(x.d.id,`view('${x.d.id}')`,'link'),...x.v.map(v=>f(v*100)+'%'),f(x.s)+'%']))+'<p>预测准确率待独立验证。演示参照集为每 11 条模拟数据抽取一条，本地参照集只含回填完整且通过规则的记录。</p>')}
+function similar(){let a=nearest(cur);modal('片段文本相似度与预测准确率',note('头基、Linker、尾链各占 1/3。演示库按虚构片段编号的距离计算，本机库按片段标注中的相邻字符重叠率计算。相似度只提示参考范围，即便完全相同也不能证明预测准确。')+table(['参考结构','头基','Linker','尾链','相似度'],a.map(x=>[b(x.d.id,`view('${x.d.id}')`,'link'),...x.v.map(v=>f(v*100)+'%'),f(x.s)+'%']))+'<p>预测准确率待独立验证。演示参照集为每 11 条模拟数据抽取一条，本地参照集只含回填完整且通过规则的记录。</p>')}
 function donut(dt){
 if(!dt)return empty('暂无器官分布数据')
 let n=0,arr=dt.pct.map((p,i)=>({i,p})).sort((x,y)=>y.p-x.p),bg=arr.map(({i,p})=>`${palette[i]} ${n}% ${n+=p}%`).join(',')
@@ -107,15 +106,15 @@ return `<div class="chart"><div class="ring" style="background:conic-gradient(${
 function metric(t,v,u=''){return `<div class="metric"><div>${t}</div><b>${v??'—'}</b><small>${u}</small></div>`}
 function home(){
 let d=cur,p=pred(d),s=nearest(d)[0],pk=db.pk[d.id],records=db.runs.filter(r=>r.id===d.id),rec=records.find(r=>bio(r)),dt=dist(d)||bio(rec),hits=matches(d)
-return `<div class="hero">${heroArt()}<h1>AI 脂质筛选</h1><p>检索 <b>${fmt(all().length)}</b> 条脂质结构，分析专利风险与器官靶向表现</p><form class="searchbox" onsubmit="event.preventDefault();searchNow()">${ic('search')}<input id="seek" aria-label="检索结构或器官" placeholder="输入脂质编号、SMILES 或器官名称" autocomplete="off">${b('','uploadStruct()','plain','up')}<button class="pri">${ic('ai')}开始分析</button></form><div class="quick">器官检索 ${[1,2,3,5,4,0,6,7,8].slice(0,showAll?9:5).map(i=>b(organs[i],`rankFor(${i})`)).join('')}${b(showAll?'收起':'全部器官', 'showAll=!showAll;render()','more')}</div></div>
+return `<div class="hero">${heroArt()}<h1>AI 脂质筛选</h1><p>检索 <b>${fmt(all().length)}</b> 条脂质结构，分析专利风险与器官靶向表现</p><form class="searchbox" onsubmit="event.preventDefault();searchNow()">${ic('search')}<input id="seek" aria-label="检索结构或器官" placeholder="输入脂质编号、SMILES 或器官名称" autocomplete="off">${b('','uploadStruct()','plain','up')}<button class="pri">${ic('ai')}开始分析</button></form><div class="intake">${b("导入 SDF / CDX","uploadStruct()","", "up")}${b("粘贴结构","newStruct()","link")}<small>支持 MOL、SMI、CSV 和 TXT</small></div><div class="quick">器官检索 ${[1,2,3,5,4,0,6,7,8].slice(0,showAll?9:5).map(i=>b(organs[i],`rankFor(${i})`)).join('')}${b(showAll?'收起':'全部器官', 'showAll=!showAll;render()','more')}</div></div>
 <div class="section spread">${row('<h2>筛选结果</h2>',tag(d.id,'blue'),tag(d.n?'模拟数据':'本地录入','gray'))}${row(b('导出报告','report()','','down'),b('实验回填','go(3)','pri','flask'))}</div>
-<div class="grid">${card(spread(title('结构拆解','mol'),row(b('结构详情','structure()','link'),b('','copyRaw()','plain','copy')))+sketch(d)+parts(d)+`<div class="spread mt"><small>${d.n?'片段示意 · 非真实分子式':'文本拆分 · 请核对'} </small>${b('切换脂质','go(1)','link')}</div>`)}
-${card(spread(title('AI 性质预测','ai'),b('全部指标','properties()','link'))+`<div class="pred">${metric('脂质 pKa',p.pk)}${metric('粒径',p.size,'nm')}${metric('PDI',p.pdi)}${metric('包封率 EE',p.ee,'%')}${metric('Zeta 电位',p.zeta,'mV')}${metric('LNP pKa',p.tns)}</div><div class="confidence">${b('结构相似度','similar()','plain','help')}${track(s?.s||0)}<strong class="green">${s?f(s.s)+'%':'—'}</strong></div><small>${pk?'实测 pKa '+h(pk)+' · ':''}${s?'最近参照 '+s.d.id:'暂无已验证参照'}　预测准确率待验证</small>`)}
-${card(spread(title('专利风险初筛','pat'),b('查看全部','go(2)','link'))+(hits.length?hits.slice(0,4).map((x,i)=>`<div class="item">${spread(b(x.t.id,`patDetail(${x.index})`,'link'),risk(x))}<strong>${h(x.t.name.slice(0,32))}</strong><div class="spread"><small>${h(x.m.join(' · '))}</small><small>相关度 ${f(x.p,0)}%</small></div></div>`).join(''):empty('未发现文本匹配，仍需查证权利要求。'))+b('上传专利','patUpload()','link mt','up'))}
+<div class="grid">${card(spread(title('结构拆解','mol'),row(b('结构详情','structure()','link'),b('','copyRaw()','plain','copy')))+newSketch(d)+partCards(d)+`<div class="spread mt"><small>${d.n?'片段示意 · 非真实分子式':'本机结构 · 请核对拆分'} </small>${b('切换脂质','go(1)','link')}</div>`)}
+${card(spread(title('AI 性质预测','ai'),b('全部指标','properties()','link'))+`<div class="pred">${metric('脂质 pKa',p.pk)}${metric('粒径',p.size,'nm')}${metric('PDI',p.pdi)}${metric('包封率 EE',p.ee,'%')}${metric('Zeta 电位',p.zeta,'mV')}${metric('LNP pKa',p.tns)}</div><div class="confidence">${b('片段相似度','similar()','plain','help')}${track(s?.s||0)}<strong class="green">${s?f(s.s)+'%':'—'}</strong></div><small>${pk?'实测 pKa '+h(pk)+' · ':''}${s?'最近参照 '+s.d.id:'暂无已验证参照'}　预测准确率待验证</small>`)}
+${card(spread(title('专利风险初筛','pat'),b('查看全部','go(2)','link'))+(hits.length?hits.slice(0,4).map((x,i)=>`<div class="item">${spread(b(x.t.id,`patDetail(${x.index})`,'link'),risk(x))}<strong>${h(x.t.name.slice(0,32))}</strong><div class="spread"><small>${h(x.m.join(' · '))}</small><small>${x.t.sim?"虚构案例":"本地文献"}</small></div></div>`).join(''):empty('未查到本地线索。缺少关联结构时，无法判断是否覆盖。'))+row(b('上传专利','patUpload()','link mt','up'),b('查公开专利','go(2);patTab=1;render()','link mt')))}
 ${card(spread(title(d.n?'器官分布预测':'器官分布记录','target'),b('查看榜单',`rankFor(${organ})`,'link'))+donut(dt)+`<p>${d.n?'模拟占比 · 共 9 个器官，点击名称查看排名。':rec?'来自 '+rec.uid+'，按全身总信号计算。':''}</p>`)}
 </div>`}
 function properties(){let p=pred(cur);modal('全部预测指标 · '+cur.id,tag(cur.n?'模拟展示':'未接入预测模型','blue')+table(['指标','预测值','回填值'],[['脂质 pKa',p.pk??'—',h(db.pk[cur.id]||'—')],['体外相对表达',p.expr?p.expr+' ×':'—','见实验记录'],['细胞毒性风险',p.ct??'—','见实验记录'],['动物毒性风险',p.at??'—','见实验记录'],['处方编号（示意）',cur.n?'D-'+pad(cur.n%6+1):'—','见实验记录']])+note('虚构数据只用于展示。实测脂质 pKa 优先作为本条记录的参考值，原始模拟值保留。各处方的测定结果可在实验工作台查阅。')+b('查看 DOE 与实验记录','go(3)','pri'))}
-function report(){let p=pred(cur),a=nearest(cur)[0],dt=dist(cur),hits=matches(cur);csv(cur.id+'_筛选报告',[['编号','数据来源','结构文本','头基','Linker','尾链','相似度','预测准确率'],[cur.id,cur.n?'虚构示例':'本地',cur.raw,...cur.parts,a?f(a.s)+'%':'无参照','待验证'],['预测 pKa','回填 pKa','粒径 nm','PDI','EE %','Zeta mV','LNP pKa','相对表达','细胞风险','动物风险'],[p.pk,db.pk[cur.id],p.size,p.pdi,p.ee,p.zeta,p.tns,p.expr,p.ct,p.at],['器官模拟占比 %',...organs],['模拟',...(dt?.pct||[])],['专利号','标题','相关度 %','匹配文本','仅供复核'],...hits.map(x=>[x.t.id,x.t.name,x.p,x.m.join(' / '),riskText(x)]),[],...runRows(db.runs.filter(r=>r.id===cur.id))])}
+function report(){let p=pred(cur),a=nearest(cur)[0],dt=dist(cur),hits=matches(cur);csv(cur.id+'_筛选报告',[['编号','数据来源','结构文本','头基','Linker','尾链','相似度','预测准确率'],[cur.id,cur.n?'虚构示例':'本地',cur.raw,...cur.parts,a?f(a.s)+'%':'无参照','待验证'],['预测 pKa','回填 pKa','粒径 nm','PDI','EE %','Zeta mV','LNP pKa','相对表达','细胞风险','动物风险'],[p.pk,db.pk[cur.id],p.size,p.pdi,p.ee,p.zeta,p.tns,p.expr,p.ct,p.at],['器官模拟占比 %',...organs],['模拟',...(dt?.pct||[])],['专利号','标题','内部排序值（非概率）','匹配证据','仅供复核'],...hits.map(x=>[x.t.id,x.t.name,x.p,x.m.join(' / '),riskText(x)]),[],...runRows(db.runs.filter(r=>r.id===cur.id))])}
 function searchNow(){
 let s=val('seek');if(!s)return newStruct()
 let i=org(s);if(i>=0)return rankFor(i)
@@ -123,22 +122,16 @@ let a=all().find(d=>d.id===s.toUpperCase()||d.raw===s);if(a)return view(a.id)
 if(/^(LIP|USR)-/i.test(s))return toast('没有找到此编号，请检查或浏览结构库')
 if(!/[CNOPScnopH]|[|]/.test(s))return toast('请输入正确的器官名或结构文本')
 newStruct(s)}
-function uploadStruct(){pick('.smi,.txt,.csv',async file=>{let lines=(await file.text()).trim().split(/\r?\n/).filter(Boolean);if(!lines.length)return toast('空文件');if(lines.length>1||/\.csv$/i.test(file.name)){let a=lines.filter(x=>!/^"?smiles"?[, \t]?/i.test(x)).map(x=>x.split(/[,\t]/)[0].trim().replace(/^"|"$/g,'')).filter(Boolean);let known=new Set(all().map(d=>d.raw));pending=[...new Set(a)].filter(s=>s.length<=1000&&!known.has(s));modal('批量导入结构',note('每行第一列读取为结构文本。可新增 '+pending.length+' 条，已排除重复与超长记录。只做文本拆分，请核对。')+`<pre>${h(pending.slice(0,5).join('\n'))}</pre>`+b('确认导入','batchAdd()','pri'))}else newStruct(lines[0])})}
-let pending=[]
-function batchAdd(){if(!pending.length)return toast('没有可新增的记录');for(let raw of pending)addStruct(raw,splitStruct(raw));pending=[];persist();go(1)}
-function splitStruct(s){let a=s.split('|');if(a.length===3)return a.map(x=>x.trim()||'待确认')
-let m=s.match(/^(.*?)(C\(=O\)[ONS]|[ONS]C\(=O\)|OC\(=O\)O|O)(C{4,}.*)$/);return m?[m[1]||'待确认',m[2],m[3]]:['待确认','待确认','待确认']}
+
 function partFields(v){return '<div class="fields">'+v.map((x,i)=>field('part'+i,['头基','Linker','尾链'][i],x)).join('')+'</div>'}
-function newStruct(s=''){modal('新增脂质结构',`<p>支持 SMILES 或「头基|Linker|尾链」文本。简易规则仅标注可能的切分位置，复杂支链、环和立体信息需人工复核。</p><textarea id="raw" oninput="refreshParts()" placeholder="粘贴结构文本">${h(s)}</textarea><div id="frag">${partFields(splitStruct(s))}</div>`+row(b('从文件导入','uploadStruct()','','up'),b('入库并比对专利','submitStruct()','pri')))}
-function refreshParts(){$('frag').innerHTML=partFields(splitStruct(val('raw')))}
+
 const readParts=()=>[0,1,2].map(i=>val('part'+i)||'待确认')
 function addStruct(raw,parts){cur={id:'USR-'+pad(db.items.length+1,4),raw,parts};db.items.unshift(cur)}
-function submitStruct(){let s=val('raw');if(!s||s.length>4000)return toast('请输入 1–4000 个字符的结构文本');let exist=all().find(d=>d.raw===s);if(exist)return view(exist.id);addStruct(s,readParts());persist();view(cur.id)}
-function updateParts(){cur.parts=readParts();persist();closeBox();render()}
+
 function pager(n){return `<div class="spread mt"><small>共 ${fmt(n)} 条 · 第 ${pn} / ${Math.max(1,Math.ceil(n/16))} 页</small>${row(b('上一页','pn=Math.max(1,pn-1);render()'),b('下一页',`pn=Math.min(${Math.max(1,Math.ceil(n/16))},pn+1);render()`))}</div>`}
 function heading(t,desc,actions=''){return spread('<div><h2>'+t+'</h2><p>'+desc+'</p></div>',actions)}
 function library(){let list=all().filter(d=>(!flt||!!d.n===(flt===1))&&[d.id,d.raw,...d.parts].some(x=>x.toLowerCase().includes(q.toLowerCase())))
-return heading('脂质结构库','共 '+fmt(all().length)+' 条记录，其中 3,264 条为虚构片段组合。',row(b('批量导入','uploadStruct()','','up'),b('新增结构','newStruct()','pri','plus')))+card(spread(tabs(['全部','模拟结构','本地录入'],flt,'flt=@;pn=1;render()'),`<form class="row" onsubmit="event.preventDefault();q=val('filter');pn=1;render()"><input id="filter" class="picker" placeholder="编号或片段" value="${h(q)}"><button>检索</button></form>`)+table(['脂质编号','头基','Linker','尾链','脂质 pKa','数据来源',''],list.slice((pn-1)*16,pn*16).map(d=>[b(d.id,`view('${d.id}')`,'link'),...d.parts.map(s=>h(s.slice(0,13))),h(db.pk[d.id]??pred(d).pk??'—'),tag(d.n?'演示':'本地',d.n?'gray':''),b('查看分析',`view('${d.id}')`,'link')]))+pager(list.length))}
+return heading('脂质结构库','共 '+fmt(all().length)+' 条记录，其中 3,264 条为虚构片段组合。',row(b('批量导入','uploadStruct()','','up'),b('新增结构','newStruct()','pri','plus')))+card(spread(tabs(['全部','模拟结构','本地录入'],flt,'flt=@;pn=1;render()'),`<form class="row" onsubmit="event.preventDefault();q=val('filter');pn=1;render()"><input id="filter" class="picker" placeholder="编号或片段" value="${h(q)}"><button>检索</button></form>`)+table(['脂质编号','头基','Linker','尾链','脂质 pKa','数据来源',''],list.slice((pn-1)*16,pn*16).map(d=>[b(d.id,`view('${d.id}')`,'link'),...identify(d).map(s=>h(s.slice(0,13))),h(db.pk[d.id]??pred(d).pk??'—'),tag(d.n?'演示':'本地',d.n?'gray':''),b('查看分析',`view('${d.id}')`,'link')]))+pager(list.length))}
 
 
 const samplePats=Array.from({length:36},(_,i)=>{
@@ -148,25 +141,18 @@ let name=['可离子化脂质及其组合物','含可降解连接基的脂质化
 return {id:'DEMO-'+pad(101+i,4),name,sim:true,body:`权利要求 1. 一种示意化合物，包含头基 ${parts[0]}、连接基 ${parts[1]} 和尾链 ${parts[2]}。\n权利要求 2. 如权利要求 1 所述的组合物。`,terms:parts}})
 function patList(){return [...db.pats,...samplePats]}
 function claims(s){let a=s.replace(/权\s*利\s*要\s*求\s*书/g,'\n').split(/(?:^|\n)\s*(?=(?:权利要求\s*|Claim\s*)?\d{1,4}\s*[、.．:：)]|权利要求\s*\d+\s|Claim\s+\d+\s)/i).map(t=>t.trim()).filter(Boolean);return a.length?a:[s]}
-function matchOne(t,index,d){
-let v=t.body.replace(/\s/g,''),m=[],labels=['头基','Linker','尾链'],full=!t.sim&&d.raw.length>=4&&v.includes(d.raw.replace(/\s/g,''))
-if(d.n||!t.sim)d.parts.forEach((s,i)=>{if(s==='待确认'||!s)return;if((s.length>=3&&v.includes(s))||t.terms.includes(s))m.push(labels[i]+' '+s.slice(0,12))})
-let p=full?100:m.length/3*100;if(full)m.unshift('完整文本');return {t,index,m,p}}
+
 function matches(d){return patList().map((t,i)=>matchOne(t,i,d)).filter(x=>x.p>0).sort((a,b)=>b.p-a.p)}
-function riskText(x){return x.p>=99?'优先复核':x.p>=60?'重点关注':x.p?'部分匹配':'未命中'}
-function risk(x){return tag(riskText(x),x.p>=99?'red':x.p>=60?'amber':'gray')}
-function patents(){let a=patList().map((t,i)=>matchOne(t,i,cur)).filter(x=>(flt===0||flt===1&&x.p||flt===2&&!x.t.sim)&&[x.t.name,x.t.id,x.t.body,x.t.terms.join(' ')].join(' ').toLowerCase().includes(q.toLowerCase())).sort((x,y)=>y.p-x.p)
-return heading('专利库','当前比对 '+cur.id+' · '+db.pats.length+' 份本地专利，36 份虚构示例。',b('上传专利','patUpload()','pri','up'))+card(spread(tabs(['全部','相关专利','我的专利'],flt,'flt=@;pn=1;render()'),`<form class="row" onsubmit="event.preventDefault();q=val('filter');pn=1;render()"><input id="filter" class="picker" value="${h(q)}" placeholder="公开号、关键词或权利要求"><button>检索</button></form>`)+note('相关度按三段文本命中数计算，完整结构原文命中记为 100%。仅限本库，不核验专利有效性、地域、等同覆盖或 Markush 通式，未命中也不能排除侵权。')+table(['公开号','专利名称','相关度','风险初筛',''],a.slice((pn-1)*16,pn*16).map(x=>[h(x.t.id),'<div class="wrap">'+h(x.t.name)+'</div>',f(x.p,0)+'%',risk(x),b('查看权项',`patDetail(${x.index})`,'link')]))+pager(a.length))}
-function patDetail(i){let t=patList()[i],x=matchOne(t,i,cur);activePat=i
-modal('专利拆解 · '+t.id,`<h3>${h(t.name)}</h3><p>${t.sim?'虚构案例 · ':''}${h(cur.id)}　相关度 ${f(x.p,0)}%　${risk(x)}</p>`+note('匹配依据　'+h(x.m.join(' / ')||'未查到相同文本')+'<br>仅供初筛，需逐项核对技术特征及保护范围。')+b('用 AI 整理权项','askModel()','link','ai')+'<div id="aiResult" class="chunk"></div>'+patSegments(t))}
-function patUpload(){modal('导入专利',row(b('选择 TXT / PDF','readPat()','','up'),b('填入虚构示例','fillPat()','link'))+`<div class="fields">${field('pid','公开号','','请输入唯一编号')}${field('pname','专利名称')}</div><label>权利要求原文<textarea id="pbody" style="min-height:170px" oninput="parsePreview()" placeholder="请保留各条权利要求前的编号和换行"></textarea></label><div id="preview"></div>${field('terms','补充结构片段（逗号分隔）','','仅填写权项中可核实的片段')}<p>文本按编号分段。PDF 需联网加载阅读组件，文件在浏览器内解析，扫描件请粘贴 OCR 文字。请确认提取内容后保存。</p>`+b('拆分并加入专利库','savePat()','pri'))}
+
+function risk(x){return tag(riskText(x),x.p>=99?'amber':x.p?'blue':'gray')}
+
+function patUpload(ref=-1){modal('导入专利',row(b('选择 TXT / PDF','readPat()','','up'),b('填入虚构示例','fillPat()','link'))+`<div class="fields">${field('pid','公开号','','请输入唯一编号')}${field('pname','专利名称')}</div><label>权利要求原文<textarea id="pbody" style="min-height:170px" oninput="parsePreview()" placeholder="请保留各条权利要求前的编号和换行"></textarea></label><label>文献中的具体结构（可选）<textarea id="pmols" oninput="parsePreview()" placeholder="每行一条 SMILES，可在空格后附实例号或页码。也可在保存后关联 SDF 或 CDX。"></textarea></label><div id="preview"></div><label class="check"><input id="skipBad" type="checkbox">保留原文并跳过无法解析的结构</label>${field('terms','补充结构片段（逗号分隔）','','仅填写权项中可核实的片段')}<p>文本按编号分段。PDF 需联网加载阅读组件，文件在浏览器内解析，扫描件请粘贴 OCR 文字。请确认提取内容后保存。</p>`+b('拆分并加入专利库','savePat()','pri'));if(ref>=0){$('pid').value=refs[ref][0];$('pname').value=refs[ref][1]}parsePreview()}
 function fillPat(){$('pid').value='EXAMPLE-'+(db.pats.length+1);$('pname').value='虚构脂质通式示例';$('pbody').value='1. 一种虚构结构，包含 '+sims[247].parts.join('、')+'。\n2. 根据权利要求 1 所述的结构。';parsePreview()}
-function parsePreview(){$('preview').innerHTML='<p>识别到 '+(val('pbody')?claims(val('pbody')).length:0)+' 段文本，保存后可逐项查看。</p>'}
+
 function readPat(){pick('.txt,.pdf',async file=>{let s=''
 if(/\.pdf$/i.test(file.name)){try{$('preview').textContent='正在提取 PDF 文字…';let url='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/',pdf=await import(url+'pdf.min.mjs');pdf.GlobalWorkerOptions.workerSrc=url+'pdf.worker.min.mjs';let doc=await pdf.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;for(let i=1;i<=doc.numPages;i++){let page=await doc.getPage(i);s+=(await page.getTextContent()).items.map(x=>(x.str||'')+(x.hasEOL?'\n':'')).join('')+'\n'}}catch{$('preview').textContent='PDF 阅读组件不可用，请改用 TXT 或粘贴原文。';return}}else s=await file.text()
-$('pname').value=file.name.replace(/\.[^.]+$/,'');$('pbody').value=s;parsePreview();if(!s.trim())toast('未识别文字，请先进行 OCR')})}
-function savePat(){let id=val('pid'),name=val('pname'),body=val('pbody');if(!id||!name||!body)return toast('请补齐编号、名称和原文');if(patList().some(x=>x.id===id))return toast('编号重复');if(body.length>400000)return toast('请仅保留权利要求部分，最多 40 万字符')
-db.pats.unshift({id,name,body,terms:val('terms').split(/[,，]/).map(t=>t.trim()).filter(Boolean)});persist();pn=1;q='';render();patDetail(0)}
+if(!val('pname'))$('pname').value=file.name.replace(/\.[^.]+$/,'');$('pbody').value=s;parsePreview();if(!s.trim())toast('未识别文字，请先进行 OCR')})}
+
 const providers=['OpenAI','DeepSeek','通义千问','Gemini','Claude','本地模型 / 其他']
 function settings(){let c=db.config;return heading('AI 模型接入','本地规则始终可用。外部模型用于整理权利要求，需自行配置兼容网关。')+card(title('模型连接','chip')+`<div class="fields">${label('模型服务',select('vendor',providers,c.vendor))}${field('model','网关中的模型 ID',c.model,'模型名称')}</div>${field('url','完整 Chat Completions 接口地址',c.url,'https://…/v1/chat/completions')}<div class="mt">${field('token','临时访问令牌（仅当前页面内存）','',apiKey?'已填写，留空保留':'建议使用受限网关令牌','password')}</div>`+note('服务选项仅作标记，所有服务都通过 OpenAI 兼容 HTTPS 网关调用，需允许本页面跨域请求。请勿在网页填入长期密钥。保存配置不会发送任何资料。')+row(b('保存设置','saveConfig()','pri'),b('测试连接','testModel()'),b('断开连接','disconnect()','plain'))+'<div id="netmsg" class="notice">尚未测试本次连接</div>')+card(title('数据发送范围','doc')+'<p>仅在专利详情中二次确认后，将当前权利要求文本发送至上述网关。结构库和实验记录不随请求发送。模型输出只作复核草稿，不自动修改规则、记录或结论。</p>'+b('前往专利库','go(2)','link'),'mt')}
 function saveConfig(){let url=val('url'),model=val('model');try{let a=new URL(url);if(a.protocol!=='https:'||a.username||a.password||a.search||a.hash||!model)throw 0}catch{toast('请填写模型名和不含认证参数的 HTTPS 地址');return false}apiKey=val('token')||(url===db.config.url?apiKey:'');db.config={url,model,vendor:val('vendor')};$('token').value='';$('token').placeholder=apiKey?'已填写，留空保留':'未填写';persist();$('netmsg').textContent='配置已保存，尚未测试';return true}
@@ -245,11 +231,11 @@ let arr=src?db.runs.filter(t=>bio(t)).map(r=>({d:find(r.id),dt:bio(r),r})):sims.
 return arr.filter(x=>(route==='全部途径'||x.dt.route===route)&&(!flt||!x.r||score(x.r).status==='完成')).sort((a,b)=>rankVal(b)-rankVal(a)||a.d.id.localeCompare(b.d.id))}
 function rankVal(x){return x.dt[mode?'abs':'pct'][organ]}
 function rankInfo(x){let r=x.r,p=pred(x.d);if(!r)return [p.size,p.pdi,p.ee,p.zeta,p.tns,p.pk];return [...idx.slice(0,5).map(k=>h(r['b'+k]??'—')),db.pk[r.id]??'—']}
-function ranking(){
+function baseRanking(){
 let list=rankData(),o=organs[organ],cols=['排名','结构 / 批次',mode?'器官信号':'器官占比',mode?'占比':'器官信号','全身信号','途径','头基 / Linker / 尾链','粒径 nm','PDI','EE %','Zeta mV','LNP pKa','脂质 pKa','状态']
 return heading('器官靶向榜','按'+o+'的'+(mode?'信号绝对值':'全身信号占比')+'降序排列。',b('导出本榜','exportRank()','','down'))+card(spread(tabs(organs,organ,'organ=@;pn=1;render()'),select('route',['全部途径','i.v.','i.m.'],route,'route=this.value;pn=1;render()'))+`<div class="spread mt">${tabs(['递送效率 · 占比','递送绝对值 · 信号'],mode,'mode=@;pn=1;render()')}${tabs(['模拟库','本机回填'],src,'src=@;pn=1;flt=0;render()')}</div>`+(src?note('每个批次独立展示冻后表征。跨单位、时间或给药途径的信号不能直接比较。淘汰批次保留并标注。')+`<label class="check"><input type="checkbox" ${flt?'checked':''} onchange="flt=+this.checked;pn=1;render()">仅看完成且未淘汰的记录</label>`:note('3,264 条虚构数据，信号为模拟单位。占比 = 器官信号 ÷ 全身总信号，不能代表实际递送量。点击编号查看结构详情。'))+table(cols,list.slice((pn-1)*16,pn*16).map((x,i)=>{let rank=(pn-1)*16+i+1,pct=f(x.dt.pct[organ],2)+'%',abs=fmt(x.dt.abs[organ]);return [tag(pad(rank),rank<=3?'':'gray'),b(x.d.id+(x.r?' / '+x.r.uid:''),`rankDetail(${rank-1})`,'link'),'<b class="green">'+(mode?abs:pct)+'</b>',mode?pct:abs,fmt(x.dt.total),x.dt.route,h(x.d.parts.map(s=>s.slice(0,10)).join(' / ')),...rankInfo(x),x.r?scoreTag(score(x.r)):tag('模拟','gray')]}))+pager(list.length)+(src&&!list.length?b('录入分布数据','go(3)','pri mt'):''))
 }
-function rankDetail(n){let x=rankData()[n],d=x.d;modal(d.id+' · '+organs[organ]+'排名 '+(n+1),tag(x.r?x.r.uid+' · '+(x.r.unit||'单位未记录'):'模拟记录','blue')+sketch(d)+'<p>'+h(d.parts.join(' / '))+'</p>'+table(['粒径 nm','PDI','EE %','Zeta mV','LNP pKa','脂质 pKa'],[rankInfo(x)])+table(['器官','信号','占比'],organs.map((o,i)=>[o,fmt(x.dt.abs[i]),f(x.dt.pct[i],2)+'%']))+row(b('查看该脂质',`view('${d.id}')`,'pri'),x.r?b('查看原批次',`cur=find('${d.id}');runid='${x.r.uid}';stage=4;go(3)`):''))}
+function rankDetail(n){let x=rankData()[n],d=x.d;modal(d.id+' · '+organs[organ]+'排名 '+(n+1),tag(x.r?x.r.uid+' · '+(x.r.unit||'单位未记录'):'模拟记录','blue')+newSketch(d)+'<p>'+h(d.parts.join(' / '))+'</p>'+table(['粒径 nm','PDI','EE %','Zeta mV','LNP pKa','脂质 pKa'],[rankInfo(x)])+table(['器官','信号','占比'],organs.map((o,i)=>[o,fmt(x.dt.abs[i]),f(x.dt.pct[i],2)+'%']))+row(b('查看该脂质',`view('${d.id}')`,'pri'),x.r?b('查看原批次',`cur=find('${d.id}');runid='${x.r.uid}';stage=4;go(3)`):''))}
 function exportRank(){csv(organs[organ]+(mode?'_绝对值':'_占比')+(src?'_本机':'_模拟'),[['排名','脂质','批次','结构','头基','Linker','尾链','途径','信号单位及时间','器官','占比 %','绝对值','全身信号','粒径 nm','PDI','EE %','Zeta mV','LNP pKa','脂质 pKa','状态'],...rankData().map((x,i)=>[i+1,x.d.id,x.r?.uid,x.d.raw,...x.d.parts,x.dt.route,x.r?x.r.unit:'模拟',organs[organ],x.dt.pct[organ],x.dt.abs[organ],x.dt.total,...rankInfo(x),x.r?score(x.r).status:'模拟'])])}
 function feedback(){let a=db.runs,arr=Object.entries(db.pk),errs=arr.filter(([id])=>find(id)?.n).map(([id,v])=>Math.abs(v-pred(find(id)).pk))
 return heading('反馈与校准','保留原预测和回填结果，跟踪偏差及记录完整性。',b('导出所有批次',`csv('全部实验回填',runRows(db.runs))`,'','down'))+`<div class="stack">${card('<div class="pred">'+metric('已回填 pKa',arr.length,'条')+metric('完整批次',a.filter(r=>score(r).status==='完成').length,'组')+metric('淘汰批次',a.filter(r=>score(r).status==='淘汰').length,'组')+'</div>'+note('pKa 实测值更新同一条结构的参考值，完成的本地结构可参与相似度比对。其他回填用于评分和榜单。当前没有训练或验证预测模型，模拟偏差不代表泛化性能。'))}
@@ -262,11 +248,347 @@ function exportStruct(){csv('脂质结构库',[['SMILES','ID','头基','Linker',
 let restored
 function restore(){pick('.json',async file=>{let obj=JSON.parse(await file.text()),d=obj.data
 let safe=t=>typeof t==='string',goodId=id=>/^USR-\d{4,}$/.test(id)||sims.some(t=>t.id===id)
-if(obj.version!==1||!Array.isArray(d.items)||!Array.isArray(d.runs)||!Array.isArray(d.pats)||!Array.isArray(d.history)||!d.pk||!d.items.every((x,i)=>x.id==='USR-'+pad(d.items.length-i,4)&&!x.n&&safe(x.raw)&&Array.isArray(x.parts)&&x.parts.length===3&&x.parts.every(safe))||!d.pats.every(t=>[t.id,t.name,t.body].every(safe)&&Array.isArray(t.terms)&&t.terms.every(safe))||!d.runs.every((r,i)=>r.uid==='R-'+pad(d.runs.length-i,4)&&['i.v.','i.m.'].includes(r.route)&&Object.values(r).every(x=>['string','number','boolean'].includes(typeof x)))||!Object.values(d.pk).every(Number.isFinite)||![...d.runs.map(r=>r.id),...Object.keys(d.pk)].every(id=>goodId(id)&&[...d.items,...sims].some(t=>t.id===id))||d.history.some(t=>!t||typeof t!=='object'))return toast('备份格式或编号不匹配')
+if(obj.version!==1||!Array.isArray(d.items)||!Array.isArray(d.runs)||!Array.isArray(d.pats)||!Array.isArray(d.history)||!d.pk||!d.items.every((x,i)=>x.id==='USR-'+pad(d.items.length-i,4)&&(!x.forecast||(safe(x.forecast.source)&&Number.isFinite(x.forecast.value)))&&!x.n&&safe(x.raw)&&Array.isArray(x.parts)&&x.parts.length===3&&x.parts.every(safe))||!d.pats.every(t=>[t.id,t.name,t.body].every(safe)&&Array.isArray(t.terms)&&t.terms.every(safe)&&(!t.mols||Array.isArray(t.mols)&&t.mols.every(v=>safe(v.raw)&&!v.n&&Array.isArray(v.parts)&&v.parts.length===3&&v.parts.every(safe))))||!d.runs.every((r,i)=>r.uid==='R-'+pad(d.runs.length-i,4)&&['i.v.','i.m.'].includes(r.route)&&Object.values(r).every(x=>['string','number','boolean'].includes(typeof x)))||!Object.values(d.pk).every(Number.isFinite)||![...d.runs.map(r=>r.id),...Object.keys(d.pk)].every(id=>goodId(id)&&[...d.items,...sims].some(t=>t.id===id))||d.history.some(t=>!t||typeof t!=='object'))return toast('备份格式或编号不匹配')
 restored={items:d.items,pats:d.pats,runs:d.runs,pk:d.pk,history:d.history,config:db.config};modal('确认覆盖本地记录',note('备份包含 '+d.items.length+' 个结构、'+d.pats.length+' 份专利、'+d.runs.length+' 个批次，将覆盖本机全部记录。')+row(b('先备份当前数据','backup()'),b('确认恢复','doRestore()','pri')))})}
 function doRestore(){let old=db;db=restored;if(!persist()){db=old;return}cur=sims[247];runid='';stage=0;go(0);toast('已恢复')}
-function help(){return heading('使用说明','LipidScope · 研究流程交互原型')+`<div class="stack">${card(title('从结构到结果','mol')+'<h4>检索与拆分</h4><p>在智能筛选输入 LIP-0248、SMILES 或三段文本，或上传 UTF-8 的 SMI、TXT、CSV 文件。三段文本用竖线分隔，多行文件每行第一列是结构。虚构片段图只作示意。真实结构仅按文本规则拆分，不做化学有效性校验。</p><h4>专利初筛</h4><p>上传专利权利要求后打开详情，逐项核对命中片段。文本相关度不等于侵权概率，通式、司法辖区和法律状态需专业复核。AI 仅用于权项整理，需配置网关并确认发送。</p><h4>实验与器官榜</h4><p>通过「加载示例批次」体验回填。新建处方后逐页保存，必要字段留空显示待补。器官榜可分别查看模拟与本机记录，切换占比和信号绝对值。绝对信号只适合同口径比较。</p>')}
-${card(title('评分规则','config')+ruleText())}${card(title('模型与数据边界','help')+'<p>演示库由 16 × 12 × 17 种虚构编号组合而成。预测、分布和风险标记均供界面演示。未接入外部专利数据库、化学信息学工具、湿实验训练集或自动优化模型。相似度不作为准确率，不生成真实处方、剂量或实验条件。</p>'+b('备份本机数据','manage()','link','down'))}</div>`}
+function help(){return heading('使用说明','LipidScope · 研究流程交互原型')+`<div class="stack">${card(title('从结构到结果','mol')+'<h4>检索与拆分</h4><p>在智能筛选输入 LIP-0248、SMILES 或三段文本，或选择 SDF（V2000 / V3000）、MOL、常用二进制 CDX、SMI、CSV、TXT。批量文件请保留原件。只分析常见元素与连接图，不能验证立体异构、同位素、盐型和完整化学有效性。含缩写的 CDX 请先展开并导出 SDF。</p><h4>片段边界</h4><p>对无环单胺结构，头基取非酰胺胺氮及不通向长链的侧基。尾链按末端连续烃基识别，最长路径至少 5 个碳，长臂分叉按支路计。羰基碳归入连接区。Linker 长度按氮与各尾链起点之间的重原子计，不含两端。环、多胺或边界不清时可手工标注。片段仅用于检索，具体化合物命名需人工确认。</p><h4>专利初筛</h4><p>上传专利权利要求后打开详情，逐项核对命中片段。相同连接图不能证明侵权或排除风险，通式、司法辖区和法律状态需专业复核。AI 仅用于权项整理，需配置网关并确认发送。</p><h4>实验与器官榜</h4><p>通过「加载示例批次」体验回填。新建处方后逐页保存，必要字段留空显示待补。器官榜可分别查看模拟与本机记录，切换占比和信号绝对值。绝对信号只适合同口径比较。</p>')}
+${card(title('评分规则','config')+ruleText())}${card(title('模型与数据边界','help')+'<p>演示库由 16 × 12 × 17 种虚构编号组合而成。预测、分布和风险标记均供界面演示。公开检索提供题录和原文入口。结构需从带有 SMILES 标记的文本、手工记录或结构文件关联。没有全量专利库或自动优化模型。相似度不作为准确率，不生成真实处方、剂量或实验条件。</p>'+b('备份本机数据','manage()','link','down'))}</div>`}
+
+// 2.0 • local connectivity, independent of assay results
+const fail=m=>{throw Error(m)},unk='待确认',partNames=['头基','Linker','尾链'],allowed=['H','C','N','O','F','P','S','Cl','Br','I','B','Si']
+function graph(at,ed){
+ if(!at.length||at.length>512||ed.length>700)fail('单个分子需含 1–512 个原子')
+ const a=[],ix=[],e=[],nb=[]
+ at.forEach(([s,c=0],i)=>{if(!allowed.includes(s)||!Number.isInteger(c)||Math.abs(c)>4)fail('存在未支持元素、缩写或电荷');ix[i]=s==='H'?-1:a.push([s,c])-1})
+ if(!a.length||a.length>240)fail('支持 1–240 个重原子')
+ a.forEach(()=>nb.push([]))
+ for(let [i,j,k] of ed){
+  if(!at[i]||!at[j]||i===j||![1,2,3,4].includes(k))fail('无效键或未支持的键型')
+  i=ix[i];j=ix[j];if(i<0||j<0)continue
+  if(nb[i].some(v=>v[0]===j))fail('重复键')
+  nb[i].push([j,k]);nb[j].push([i,k]);e.push([i,j,k])
+ }
+ let seen=new Set;function walk(i){if(seen.has(i))return;seen.add(i);nb[i].forEach(([j])=>walk(j))}walk(0)
+ if(seen.size!==a.length)fail('含多个组分，请单独导入各分子')
+ a.forEach(([s,c],i)=>{let order=nb[i].reduce((u,[j,k])=>u+(k===4?1:k),0);if(order>({C:4,N:c>0?4:3,O:c>0?3:2,H:1,F:1}[s]||6))fail('存在异常价态，请核对原件')})
+ return {a,e,nb}
+}
+function smallSMI(s){
+ if(!s||s.length>4000)fail('结构文本为空或过长')
+ let at=[],ed=[],stack=[],rings={},ar=[],i=0,last=-1,k=0
+ function edge(x,y,o){ed.push([x,y,o||(ar[x]&&ar[y]?4:1)])}
+ while(i<s.length){
+ let m=/^(\[(?:\d+)?([A-Z][a-z]?|[cnosp])(?:@@?)?(?:H\d*)?([+-]\d*|\+{2}|-{2})?(?::\d+)?\]|Cl|Br|[BCNOFPSIcnosp])/.exec(s.slice(i))
+ if(m){let t=m[2]||m[1],c=m[3]||'',j=at.length;ar[j]=/^[a-z]/.test(t);at.push([ar[j]?t.toUpperCase():t,c?(c[0]==='-'?-1:1)*(Number(c.slice(1))||c.length):0]);if(last!==-1)edge(last,j,k);last=j;k=0;i+=m[0].length;continue}
+ let x=s[i++];if(last<0)fail('无法识别起始原子')
+ if(x==='('){if(k||s[i]===')')fail('分支异常');stack.push(last)}
+ else if(x===')'){if(k||!stack.length)fail('括号未配对');last=stack.pop()}
+ else if('-=#:\/\\'.includes(x)){if(k)fail('连续键符号');k=({'=':2,'#':3,':':4}[x]||1)}
+ else if(/\d|%/.test(x)){if(x==='%'){x=s.slice(i,i+2);if(!/^\d\d$/.test(x))fail('环编号异常');i+=2}
+ if(rings[x]){let [r,u]=rings[x];edge(r,last,k||u);delete rings[x]}else rings[x]=[last,k];k=0}
+ else fail('请使用单组分 SMILES，或用 | 分隔三个手工片段')
+ }
+ if(stack.length||k||Object.keys(rings).length)fail('分支、环或键未闭合')
+ return graph(at,ed)
+}
+function molRead(t){
+ let lines=t.replace(/\r/g,'').split('\n'),p=lines.findIndex(l=>/V[23]000\s*$/.test(l)),a=[],e=[]
+ if(p<0||!/^M  END/m.test(t))fail('未发现完整的 MOL 记录')
+ if(/V3000/.test(lines[p])){
+ let ix={},block='',counts
+ for(let line of lines.join('\n').replace(/-\nM  V30 /g,'').split('\n')){
+ if(!line.startsWith('M  V30 '))continue
+ let v=line.slice(7).trim().split(/\s+/)
+ if(v[0]==='COUNTS'){counts=v.slice(1,3).map(Number);continue}
+ if(v[0]==='BEGIN'){block=v[1];continue}if(v[0]==='END'){block='';continue}
+ if(block==='ATOM'){ix[v[0]]=a.length;a.push([v[1],Number(line.match(/\bCHG=(-?\d+)/)?.[1]||0)])}
+ if(block==='BOND')e.push([ix[v[2]],ix[v[3]],+v[1]])
+ }
+ if(!counts||counts[0]!==a.length||counts[1]!==e.length)fail('V3000 计数不符')
+ }else{
+ let n=+lines[p].slice(0,3),m=+lines[p].slice(3,6)
+ for(let j=0;j<n;j++){let l=lines[++p],v=l.trim().split(/\s+/);a.push([v[3],[0,3,2,1,0,-1,-2,-3][+(v[5]||0)]])}
+ for(let j=0;j<m;j++){let l=lines[++p];e.push([+l.slice(0,3)-1,+l.slice(3,6)-1,+l.slice(6,9)])}
+ for(let l of lines.slice(p+1))if(/^M  CHG/.test(l)){let v=l.trim().split(/\s+/).slice(3).map(Number);for(let j=0;j<v.length;j+=2)a[v[j]-1][1]=v[j+1]}
+ }
+ return graph(a,e)
+}
+function cdxRead(buf){
+ let v=new DataView(buf),i=28,stack=[],frags=[],objs=0
+ if(v.byteLength<30||String.fromCharCode(...new Uint8Array(buf,0,8))!=='VjCD0100')fail('无效 CDX 文件头，请在 ChemDraw 导出 SDF')
+ function get(n){if(i+n>v.byteLength)fail('CDX 数据损坏');let x=n===2?v.getUint16(i,true):v.getUint32(i,true);i+=n;return x}
+ while(i+2<=v.byteLength){
+ let t=get(2);if(t===0){if(!stack.length)break;stack.pop();continue}
+ if(t>=32768){if(++objs>60000||stack.length>128)fail('CDX 内容过大');let o={t,id:get(4)},f=stack.find(x=>x.t===0x8003)
+ if(t===0x8003){if(f)fail('请先展开 ChemDraw 缩写基团');o.nodes=[];o.bonds=[];frags.push(o)}
+ if(f&&t===0x8004)f.nodes.push(o);if(f&&t===0x8005)f.bonds.push(o)
+ stack.push(o);continue}
+ let n=get(2);if(n===65535)n=get(4);if(i+n>v.byteLength)fail('CDX 属性长度错误')
+ let o=stack.at(-1)
+ if(o&&[0x400,0x402,0x421,0x600,0x604,0x605].includes(t)&&[1,2,4].includes(n))o[t]=t===0x421?v.getInt8(i):n===1?v.getUint8(i):n===2?v.getUint16(i,true):v.getUint32(i,true)
+ i+=n
+ }
+ if(stack.some(o=>o.t>=0x8003))fail('CDX 对象不完整')
+ return frags.filter(f=>f.nodes.length).map(f=>()=>{
+ let ix=new Map(),a=f.nodes.map((o,j)=>{if(![0,1].includes(o[0x400]||0))fail('CDX 含非显式原子，请展开缩写');ix.set(o.id,j);return [({1:'H',5:'B',6:'C',7:'N',8:'O',9:'F',14:'Si',15:'P',16:'S',17:'Cl',35:'Br',53:'I'})[o[0x402]??6],o[0x421]||0]})
+ return graph(a,f.bonds.map(o=>[ix.get(o[0x604]),ix.get(o[0x605]),({1:1,2:2,4:3,128:4})[o[0x600]??1]]))
+ })
+}
+// Serialize connectivity for review. Stereochemistry, isotope and hydrogen counts are not compared.
+function linear(g,root=0,allow=null,canon=false){
+ let {a,nb}=g,seen=new Set,kids=a.map(()=>[]),tags=a.map(()=>''),rings=0
+ let bond=k=>['','','=','#',':'][k]
+ function scan(i,p){seen.add(i);for(let [j,k] of nb[i]){
+ if(j===p||(allow&&!allow.has(j)))continue
+ if(!seen.has(j)){kids[i].push([j,k]);scan(j,i)}else if(i>j){rings++;let r=(rings>9?'%':'')+rings;tags[i]+=bond(k)+r;tags[j]+=r}
+ }}
+ function out(i){let [s,c]=a[i],x=c?'['+s+(c>0?'+':'-')+(Math.abs(c)===1?'':Math.abs(c))+']':s==='Si'?'[Si]':s
+ let arr=kids[i].map(([j,k])=>bond(k)+out(j));if(canon)arr.sort()
+ return x+tags[i]+arr.map((t,j)=>j===arr.length-1?t:'('+t+')').join('')}
+ scan(root,-1);return out(root)
+}
+function sameGraph(g,t){
+ if(!g||!t||g.a.length!==t.a.length||g.e.length!==t.e.length)return false
+ let sig=z=>z.a.map(([s,c],i)=>s+c+'|'+z.nb[i].map(([j,k])=>k+z.a[j][0]).sort().join('/'))
+ let u=sig(g),v=sig(t);if([...u].sort().join(';')!==[...v].sort().join(';'))return false;let indices=u.map(x=>v.flatMap((y,j)=>x===y?[j]:[]))
+ if(indices.some(z=>!z.length))return false
+ let mapped=new Map,taken=new Set,order=[],seen=new Set,limit=25000
+ function walk(i){if(seen.has(i))return;seen.add(i);order.push(i);for(let [j] of g.nb[i])walk(j)}
+ walk(indices.reduce((m,x,i)=>x.length<indices[m].length?i:m,0))
+ function rec(n){if(n===order.length)return true;if(--limit<0)return false
+ let i=order[n];for(let j of indices[i]){
+ if(taken.has(j)||!g.nb[i].every(([x,k])=>!mapped.has(x)||t.nb[j].some(([y,l])=>l===k&&y===mapped.get(x))))continue
+ taken.add(j);mapped.set(i,j);if(rec(n+1))return true;taken.delete(j);mapped.delete(i)
+ }return false}
+ return rec(0)
+}
+
+function splitGraph(g){
+ let {a,e,nb}=g,E=i=>a[i][0],ids=a.map((_,i)=>i),co=i=>E(i)==='C'&&nb[i].some(([j,k])=>E(j)==='O'&&k===2)
+ if(e.some(x=>x[2]===4))return {why:'芳香键或共轭体系请手工核对片段。'};if(e.length!==a.length-1)return {why:'含环结构仅比对连接图，请人工标注片段。'}
+ let ns=ids.filter(i=>E(i)==='N'&&nb[i].every(([j,k])=>E(j)==='C'&&k===1&&!co(j))&&nb[i].length)
+ if(ns.length!==1)return {why:'没有唯一的非酰胺脂肪胺中心，需人工确认边界。'}
+ let root=ns[0],par=[],depth=[],sub=[],height=[]
+ function visit(i,p,d){par[i]=p;depth[i]=d;sub[i]=[i];height[i]=1;for(let [j] of nb[i])if(j!==p){visit(j,i,d+1);sub[i].push(...sub[j]);height[i]=Math.max(height[i],height[j]+1)}}
+ visit(root,-1,0)
+ const hydro=i=>sub[i].every(j=>E(j)==='C')
+ let tails=ids.filter(i=>hydro(i)&&height[i]>=5&&!hydro(par[i]))
+ // A fork with two long arms is treated as a junction.
+ for(let r of [...tails]){let y=sub[r].find(j=>nb[j].filter(([k])=>par[k]===j&&height[k]>=5).length>1)
+ if(y!=null){tails=tails.filter(i=>i!==r);tails.push(...nb[y].map(([k])=>k).filter(k=>par[k]===y&&height[k]>=5))}}
+ if(!tails.length)return {why:'未找到可分离的长烃链。请核对末端基团或手工标注。'}
+ let head=new Set([root]),tail=new Set(tails.flatMap(i=>sub[i]))
+ for(let [j] of nb[root])if(!sub[j].some(i=>tail.has(i)))sub[j].forEach(i=>head.add(i))
+ let link=new Set(ids.filter(i=>!head.has(i)&&!tail.has(i))),degree=nb[root].length,charge=a[root][1]
+ let am=degree===4?(charge===1?'季铵':'四配位氮'):['','伯胺','仲胺','叔胺'][degree]+(charge>0?'（铵盐）':'')
+ let amprop=degree===4?'带形式正电，不能按中性胺处理。':charge?'带形式电荷，需核对盐型。':'氮具有孤对电子，可质子化。'+(degree===3?'中性形式无 N–H。':'含 N–H，可作氢键供体。')
+ let heads=linear(g,root,head,true),links=nb[root].filter(([j])=>link.has(j)).map(([j,k])=>linear(g,j,link,true)).sort()
+ let lens=tails.map(i=>depth[i]-1).sort((a,b)=>a-b),ltypes=[]
+ for(let i of link){
+ if(co(i)){let other=nb[i].filter(([j,k])=>k===1).map(([j])=>E(j));ltypes.push(other.includes('N')?(other.includes('O')?'氨基甲酸酯':'酰胺'):other.includes('O')?(other.filter(x=>x==='O').length===2?'碳酸酯':'酯'):'羰基')}
+ if(E(i)==='O'&&nb[i].length===2&&nb[i].every(([j])=>E(j)==='C'&&!co(j)))ltypes.push('醚')
+ if(E(i)==='S'&&nb[i].some(([j])=>E(j)==='S'&&j>i))ltypes.push('二硫键')
+ }
+ let types=[...new Set(ltypes)].join('、')||(link.size?'间隔链':'直接相连')
+ let lt=ltypes.some(x=>x.includes('酯'))?'含极性羰基，酯键可水解。':ltypes.includes('酰胺')?'酰胺键具有部分双键性质。':ltypes.includes('醚')?'醚氧可接受氢键。':ltypes.includes('二硫键')?'二硫键具有还原敏感性。':''
+ let chains=tails.map(i=>{let set=new Set(sub[i]),bonds=e.filter(([x,y])=>set.has(x)&&set.has(y)),dbl=bonds.filter(z=>z[2]===2).length,tri=bonds.filter(z=>z[2]===3).length
+ return {key:linear(g,i,set,true),desc:'C'+sub[i].length+' · '+(sub[i].length!==height[i]?'支链，最长 '+height[i]+' C':'直链')+' · '+dbl+' 个双键'+(tri?'，'+tri+' 个三键':'')}}).sort((a,b)=>a.key.localeCompare(b.key))
+ let txt=[heads,links.join(' + ')||'直接相连',chains.map(x=>x.key).join(' + ')]
+ let desc=[amprop,'从头基氮到各尾链起点，中间重原子数 '+lens.join(' / ')+'。'+lt,chains.map(x=>x.desc).join('；')+'。烃链以疏水性为主。']
+ let keys=[heads,txt[1]+'|'+lens.join(','),txt[2]]
+ return {txt,keys,desc,names:[am,types,tails.length+' 条尾链'],sides:ids.map(i=>head.has(i)?0:tail.has(i)?2:1),root,chainKeys:chains.map(x=>x.key)}
+}
+const chemCache=new Map()
+function chem(s){if(!chemCache.has(s)){let r;try{let g=smallSMI(s);r={g,...splitGraph(g)}}catch(e){r={why:e.message}}if(chemCache.size>6000)chemCache.clear();chemCache.set(s,r)}return chemCache.get(s)}
+function analysis(d){return d.n?{}:chem(d.raw)}
+function identify(d){let m=analysis(d);return d.n||d.manual||!m.txt?d.parts:m.txt}
+function classify(d){let m=analysis(d);return d.n?'demo':d.manual||!m.keys?'text':'graph'}
+function shared(d,x,i){let kind=classify(d);if(kind!==classify(x))return false
+ if(kind==='graph'){let a=analysis(d),z=analysis(x);return i===2?a.chainKeys.some(t=>z.chainKeys.includes(t)):a.keys[i]===z.keys[i]}
+ let s=d.parts[i];return !!s&&s!==unk&&s===x.parts[i]}
+function picture(g,m){
+ if(!m.sides)return ''
+ let y=0,pts=[],pal=['#00887c','#3675ce','#8755b1']
+ function place(i,p,d){let kids=g.nb[i].filter(([j])=>j!==p).map(([j])=>place(j,i,d+1)),v=kids.length?(kids[0]+kids.at(-1))/2:y++
+ pts[i]=[d*28+18,v*46+20+(d%2)*10];return v}
+ place(m.root,-1,0)
+ let width=Math.max(...pts.map(p=>p[0]))+20,height=y*46+12
+ let lines=g.e.map(([i,j,k])=>{let [x,y]=pts[i],[X,Y]=pts[j],c=pal[m.sides[i]===m.sides[j]?m.sides[i]:1],dx=X-x,dy=Y-y,len=Math.hypot(dx,dy);return Array.from({length:Math.min(k,3)},(_,n)=>{let u=(n-(k-1)/2)*3/len;return '<line x1="'+(x+dy*u)+'" y1="'+(y-dx*u)+'" x2="'+(X+dy*u)+'" y2="'+(Y-dx*u)+'" stroke="'+c+'" stroke-width="2"/>'}).join('')}).join('')
+ return '<div class="molbox"><svg role="img" aria-label="按片段着色的原子连接图" viewBox="0 0 '+width+' '+height+'" style="min-width:'+Math.min(width,1000)+'px">'+lines+pts.map(([x,y],i)=>g.a[i][0]==='C'?'<circle cx="'+x+'" cy="'+y+'" r="2.2" fill="'+pal[m.sides[i]]+'"/>':'<circle cx="'+x+'" cy="'+y+'" r="9" fill="white"/><text text-anchor="middle" x="'+x+'" y="'+(y+4)+'" font-size="12" fill="'+pal[m.sides[i]]+'">'+h(g.a[i][0])+(g.a[i][1]>0?'+':g.a[i][1]<0?'−':'')+'</text>').join('')+'</svg></div>'
+}
+function newSketch(d){if(d.n)return demoSketch(d);let m=analysis(d)
+ return (!d.manual&&m.txt?picture(m.g,m):'')+'<div class="rawline">'+h(d.raw)+'</div>'}
+function partCards(d,links=true){
+ let m=analysis(d),auto=!d.manual&&m.txt
+ return '<div class="piecewrap">'+identify(d).map((p,i)=>'<div class="piece p'+i+'">'+(links&&p!==unk?'<button type="button" class="piecebtn" onclick="openPiece('+i+')"><strong>'+partNames[i]+'　'+h(auto?m.names[i]:p)+'</strong><span>查同片段 ↗</span></button>':'<strong>'+partNames[i]+'　'+h(auto?m.names[i]:p)+'</strong>')+(auto?'<code>'+h(p)+'</code><div>'+h(m.desc[i])+'</div>':'')+'</div>').join('')+'</div><small>'+h(d.n?'虚构片段编号，仅与演示库关联。':auto?'启发式拆分 · 图中每个点代表碳或标注元素。仅按连接关系，需复核。':d.manual?'手工标注 · 按原文匹配。':m.why||'请核对原文')+'</small>'
+}
+
+let incoming=[],targetPat=-1,patTab=0,rankPage=0,chosen=-1,partTab=0,partFilter=-1
+function splitStruct(s){return s.split('|').length===3?s.split('|').map(x=>x.trim()||unk):chem(s).txt||[unk,unk,unk]}
+function newStruct(s=''){modal('新增脂质结构',note('输入单组分 SMILES，或按「头基 | Linker | 尾链」标注。文件可含多条结构。')+'<textarea id="raw" oninput="refreshParts()" placeholder="粘贴结构文本">'+h(s)+'</textarea><div id="frag"></div>'+row(b('导入 SDF / CDX 等','uploadStruct()','','up'),b('入库并比对专利','submitStruct()','pri')));refreshParts()}
+function refreshParts(){let raw=val('raw'),parts=splitStruct(raw),d={raw,parts,manual:raw.includes('|')};$('frag').innerHTML=(raw?partCards(d,false):'')+partFields(parts)}
+function structure(){modal(cur.id+' · 结构明细',newSketch(cur)+partCards(cur)+(cur.n?'':partFields(identify(cur)))+row(b('复制结构','copyRaw()','','copy'),cur.n?'':b('保存标注','updateParts()','pri'),cur.n?'':b('恢复自动拆分','autoParts()')))}
+function autoParts(){cur.manual=false;cur.parts=splitStruct(cur.raw);persist();closeBox();render()}
+function updateParts(){cur.parts=readParts();cur.manual=cur.parts.join('|')!==splitStruct(cur.raw).join('|');persist();closeBox();render()}
+function submitStruct(){
+ let s=val('raw');if(!s||s.length>4000)return toast('请输入 1–4000 个字符')
+ let d=all().find(x=>x.raw===s);if(d)return view(d.id)
+ if(!chem(s).g&&s.split('|').length!==3&&readParts().every(x=>x===unk))return toast(chem(s).why)
+ addStruct(s,readParts());cur.manual=cur.parts.join('|')!==splitStruct(s).join('|')||s.includes('|')
+ if(!persist()){db.items.shift();cur=sims[247];return}view(cur.id)
+}
+async function parseFile(file){
+ let records=[],errors=[],jobs=[]
+ if(/\.cdx$/i.test(file.name))jobs=cdxRead(await file.arrayBuffer())
+ else{
+ let t=(await file.text()).replace(/^\uFEFF/,'')
+ if(/\.(mol|sdf|sd)$/i.test(file.name))jobs=t.split(/^\$\$\$\$\s*$/m).filter(x=>x.trim()).map(x=>()=>molRead(x))
+ else jobs=t.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!/^"?(?:smiles|结构)"?(?:\s|,|$)/i.test(x)).map(x=>()=>x.split(/[,\t]/)[0].trim().replace(/^"|"$/g,'').split(/\s+/)[0])
+ }
+ if(!jobs.length||jobs.length>5000)fail('每次支持 1–5,000 条记录')
+ for(let [i,fn] of jobs.entries())try{
+ let g=fn(),raw=typeof g==='string'?g:linear(g),m=chem(raw)
+ if(!m.g&&raw.split('|').length!==3)fail(m.why)
+ if(typeof g!=='string'&&!sameGraph(g,m.g))fail('转换后连接图不一致，请核对原文件')
+ records.push({raw,parts:splitStruct(raw),manual:raw.includes('|'),origin:file.name+' #'+(i+1)})
+ }catch(e){errors.push('第 '+(i+1)+' 条 · '+e.message)}
+ return {records,errors}
+}
+function uploadStruct(idx=-1){pick('.sdf,.sd,.mol,.cdx,.smi,.txt,.csv',async file=>{
+ let {records,errors}=await parseFile(file),arr=idx<0?db.items:patList()[idx].mols||[],seen=new Set(arr.map(x=>x.raw))
+ targetPat=idx;incoming=records.filter(x=>!seen.has(x.raw)&&seen.add(x.raw))
+ modal(idx<0?'导入结构 · 预览':'关联专利结构 · '+patList()[idx].id,note('文件 '+h(file.name)+' · 可导入 '+incoming.length+' 条，重复文本 '+(records.length-incoming.length)+' 条，跳过 '+errors.length+' 条。<br>按重原子连接图导入，忽略同位素、显式氢、立体构型和 SDF 附加字段。保留原件用于核对。')+(errors.length?'<pre>'+h(errors.slice(0,8).join('\n'))+'</pre>':'')+(incoming.length?newSketch(incoming[0])+partCards(incoming[0],false)+b('确认导入 '+incoming.length+' 条','commitBatch()','pri'):'')+b('重新选文件','uploadStruct('+idx+')'))
+ })}
+function commitBatch(){
+ if(!incoming.length)return
+ let previous=cur,count=incoming.length
+ if(targetPat<0){for(let x of [...incoming].reverse()){addStruct(x.raw,x.parts);Object.assign(cur,x)}
+ if(!persist()){db.items.splice(0,count);cur=previous;return}incoming=[];view(cur.id)}
+ else {let t=patList()[targetPat];if(!db.pats.includes(t))return toast('请先保存本地文献')
+ let old=t.mols||[];t.mols=old.concat(incoming);if(!persist()){t.mols=old;return}incoming=[];render();patDetail(targetPat)}
+ toast('已导入 '+count+' 条结构')
+}
+function patentRows(){
+ return patList().flatMap((t,i)=>t.sim?[{t,i,d:{n:1,parts:t.terms,raw:t.terms.join('-')},j:0}]: (t.mols||[]).map((d,j)=>({t,i,j,d})))
+}
+function openPiece(i){chosen=i;partTab=0;partFilter=i;pieceList(0)}
+function pieceList(n){
+ let f=partFilter,check=d=>f===-1||shared(cur,d,f),local=all().filter(check),pat=patentRows().filter(x=>check(x.d)),arr=partTab?pat:local
+ let rows=arr.slice(n*12,n*12+12).map(x=>{let d=partTab?x.d:x;return [partTab?b(x.t.id+' #'+(x.j+1),'patMol('+x.i+','+x.j+')','link'):b(d.id,"view('"+d.id+"')",'link'),...identify(d).map((p,j)=>'<div class="rawcell '+(j===f?'green':'')+'">'+h(p)+'</div>',),tag(d.n?'模拟':partTab?'文献关联':'本机',d.n?'gray':'')]})
+ modal(f<0?'专利关联结构':partNames[f]+' · 同片段检索',(f<0?'':note(h(identify(cur)[f])+'<br>'+(classify(cur)==='graph'?(f===2?'按至少一条相同尾链检索。':'按拆分后连接片段及其边界检索。'):'按同类型记录的片段标签精确匹配。')))+tabs(['脂质库 '+local.length,'专利库 '+pat.length],partTab,'partTab=@;pieceList(0)')+table(['来源','头基','Linker','尾链','类型'],rows)+spread('<small>第 '+(n+1)+' / '+Math.max(1,Math.ceil(arr.length/12))+' 页</small>',row(n?b('上一页','pieceList('+(n-1)+')'):'',arr.length>12*(n+1)?b('下一页','pieceList('+(n+1)+')'):'')))
+}
+function patMol(i,j){let x=patentRows().find(x=>x.i===i&&x.j===j),d=x.d
+ let matches=all().filter(z=>d.n?z.n&&d.raw===z.raw:!z.n&&sameGraph(analysis(z).g,analysis(d).g))
+ modal(x.t.id+' · 结构 '+(j+1),tag(d.n?'模拟结构':'关联记录 · 需核实出处')+'<small>　'+h(d.origin||'')+'</small>'+newSketch(d)+partCards(d,false)+'<h4>脂质库中相同连接图 / 模拟编号</h4>'+row(...matches.map(z=>b(z.id,"view('"+z.id+"')",'link')))+(!matches.length?empty('暂无相同记录'):'')+row(b('查看权项','patDetail('+i+')','pri'),b('返回结构列表','pieceList(0)')))
+}
+const docs=[
+ ['WO2021102411A1','Ionizable lipids and nanoparticle compositions thereof','式 I · 可离子化脂质'],
+ ['US20250205169A1','Ionizable cationic lipids and lipid nanoparticles, and methods of synthesis and use thereof','式 I · 化合物'],
+ ['US11773061B2','Cyclic lipids and methods of use thereof','环状脂质'],
+ ['US20260125614A1','Ionizable cationic lipids','式 IV-B · 化合物']
+]
+let refs=docs.slice(),feedState='内置 4 条已核对的公开文献索引。索引未收录完整权项或具体结构。'
+function external(url,label){return '<a class="outside" target="_blank" rel="noopener noreferrer" href="'+h(url)+'">'+h(label)+' ↗</a>'}
+function patURL(id){return 'https://patents.google.com/patent/'+encodeURIComponent(id.replace(/[\s-]/g,''))+'/en'}
+function patSearch(s){return 'https://patents.google.com/?q='+encodeURIComponent(s)}
+function publicPanel(){
+ return card(spread(title('公开专利索引','pat'),row(external(patSearch('"ionizable lipid"'),'Google Patents'),external('https://www.surechembl.org/','SureChEMBL')))+
+ '<p>以公开关键词检索 Europe PMC 专利题录。仅发送检索词，请勿填入未公开结构。</p><form class="flex" onsubmit="event.preventDefault();getRefs()"><input id="pq" class="picker" value="ionizable lipid" maxlength="100"><button class="pri" id="pqrun">在线检索</button></form><div id="refresults">'+refList()+'</div>')
+}
+function refList(){return '<p>'+h(feedState)+'</p>'+table(['公开文献','标题','索引说明','操作'],refs.map(([id,n,t],i)=>[external(patURL(id),id),'<div class="wrap">'+h(n)+'</div>',h(t),b('录入权项','patUpload('+i+')','link')]))}
+async function getRefs(){
+ let keyword=val('pq').replace(/["\\]/g,'').trim(),el=$('refresults'),btn=$('pqrun');if(!keyword)return
+ btn.disabled=true;el.textContent='正在检索公开题录…'
+ try{let url='https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=50&query='+encodeURIComponent('SRC:PAT AND TITLE_ABS:"'+keyword+'"')
+ let r=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(14000)});if(!r.ok)fail('无法访问')
+ let res=await r.json(),set=new Map(docs.map(x=>[x[0],x]))
+ for(let x of res.resultList.result){if(x.source==='PAT'&&/^[A-Z]{2}[\dA-Z-]+$/.test(x.id)&&x.title&&!set.has(x.id))set.set(x.id,[x.id,x.title,'Europe PMC · '+(x.pubYear||'年份待查')])}
+ refs=[...set.values()];feedState='本次新增显示 '+(refs.length-docs.length)+' 条题录（最多读取前 50 条）。当前结果包含固定索引，不代表完整检索。'
+ }catch{refs=docs.slice();feedState='题录服务暂不可用，显示固定索引。可在 Google Patents 继续检索。'}
+ el.innerHTML=external(patSearch(keyword),'在 Google Patents 检索同一关键词')+refList();btn.disabled=false
+}
+function matchOne(t,index,d){
+ let m=[],full=false,hit=[false,false,false],labels=partNames
+ if(t.sim&&d.n)hit=d.parts.map((s,i)=>s===t.terms[i])
+ if(!t.sim&&!d.n){
+ for(let x of t.mols||[]){
+ if(sameGraph(analysis(d).g,analysis(x).g)){full=true;break}
+ hit=hit.map((v,i)=>v||(identify(d)[i]!=='直接相连'&&shared(d,x,i)))}
+ if(!full&&d.raw.length>=5&&t.body.includes(d.raw))m.push('结构文本出现')
+ if(!full)identify(d).forEach((s,i)=>{if(s&&s!==unk&&t.terms.includes(s)&&!hit[i])m.push('标注词 · '+labels[i])})
+ }
+ if(full)m.push('重原子连接图一致')
+ else hit.forEach((v,i)=>{if(v)m.push(labels[i]+(t.sim?'编号':'片段'))})
+ return {t,index,m,p:full?100:hit.filter(Boolean).length*25+(m.some(x=>/文本|标注/.test(x))?10:0)}
+}
+function riskText(x){return x.p===100?'同连接图 · 核对权项':x.p>=25?'片段相符':x.p?'文字线索':x.t.mols?.length||x.t.sim?'未见匹配':'缺结构证据'}
+function evidenceNote(){return note('只对本地关联结构和标注做比对，片段可能来自不同实例。相同连接图不区分立体构型，也不证明权利要求覆盖。未命中仍需核对通式、从属关系、法域、有效权项和等同特征。')}
+function patents(){
+ let toolbar=heading('专利库','当前结构 '+h(cur.id)+' · '+db.pats.length+' 份本地文献 · 36 份虚构示例',b('上传专利','patUpload()','pri','up'))+patNav()
+ if(patTab===1)return toolbar+publicPanel()
+ if(patTab===2)return toolbar+patentInventory()
+ let a=patList().map((t,i)=>matchOne(t,i,cur)).filter(x=>(!flt||flt===1&&x.p||flt===2&&!x.t.sim||flt===3&&x.t.sim)&&[x.t.name,x.t.id,x.t.body,x.t.terms.join(' ')].join(' ').toLowerCase().includes(q.toLowerCase())).sort((a,b)=>b.p-a.p)
+ return toolbar+card(spread(tabs(['全部','有线索','我的专利','虚构示例'],flt,'flt=@;pn=1;render()'),filterForm('公开号、标题、权项'))+evidenceNote()+table(['公开号','专利名称','关联结构','核对线索',''],a.slice((pn-1)*16,pn*16).map(x=>[h(x.t.id),'<div class="wrap">'+h(x.t.name)+'</div>',x.t.sim?'模拟':x.t.mols?.length||0,risk(x),b('核对权项','patDetail('+x.index+')','link')]))+pager(a.length))
+}
+function filterForm(ph){return '<form class="flex" onsubmit="event.preventDefault();q=val(\'filter\');pn=1;render()"><input id="filter" class="picker" value="'+h(q)+'" placeholder="'+h(ph)+'"><button>检索</button></form>'}
+function patNav(){return '<div class="vnav">'+tabs(['权项核对','公开专利检索','专利脂质库'],patTab,'patTab=@;q="";pn=1;flt=0;render()')+'</div>'}
+function patentInventory(){
+ let list=patentRows().filter(x=>(!flt||flt===1&&!x.t.sim||flt===2&&x.t.sim)&&[x.t.id,x.t.name,x.d.raw,...identify(x.d)].join(' ').toLowerCase().includes(q.toLowerCase()))
+ return card(spread(tabs(['全部','本地关联','虚构示例'],flt,'flt=@;pn=1;render()'),filterForm('公开号或结构'))+note('这里汇总已关联的结构。仅有题录的专利需先录入权项，再从详情关联结构文件。')+table(['公开号','来源','头基','Linker','尾链',''],list.slice((pn-1)*16,pn*16).map(x=>[h(x.t.id),tag(x.t.sim?'虚构示例':'本地关联',x.t.sim?'gray':''),...identify(x.d).map(v=>'<div class="rawcell">'+h(v)+'</div>'),b('查看结构','partFilter=-1;partTab=1;patMol('+x.i+','+x.j+')','link')]))+pager(list.length))
+}
+
+function collectMols(body,extra){
+ let found=[...body.matchAll(/(?:^|[\s;；])(?:canonical\s+|isomeric\s+)?SMILES\s*[:：=]\s*([^\s,，;；。]+)/gi)].map(m=>[m[1].replace(/\.$/,''),'文中 SMILES · 字符 '+(m.index+1)])
+ extra.split(/\r?\n/).filter(s=>s.trim()).forEach((s,i)=>{let [x,...z]=s.trim().split(/\s+/);found.push([x,z.join(' ')||'手工录入 #'+(i+1)])})
+ let seen=new Set(),mols=[],bad=[]
+ for(let [raw,origin] of found){if(seen.has(raw))continue;seen.add(raw);if(!chem(raw).g)bad.push(raw);else mols.push({raw,parts:splitStruct(raw),origin})}
+ return {mols,bad}
+}
+function parsePreview(){let body=val('pbody'),{mols,bad}=collectMols(body,val('pmols'));$('preview').innerHTML=note((body?claims(body).length:0)+' 段文字 · '+mols.length+' 条可解析结构'+(bad.length?' · 未识别 '+bad.length+' 条，需复核':'')+'。未自动识别图片、化学名称和 Markush 通式。')}
+function savePat(){let id=val('pid'),name=val('pname'),body=val('pbody')
+ if(!id||!name||!body)return toast('请补齐编号、名称和权项原文')
+ if(patList().some(x=>x.id===id))return toast('编号重复，请从详情添加结构')
+ if(body.length>400000)return toast('请仅保留权利要求部分，最多 40 万字符')
+ let {mols,bad}=collectMols(body,val('pmols'))
+ if(bad.length&& !$('skipBad').checked)return toast('存在未识别结构，请核对或勾选跳过')
+ db.pats.unshift({id,name,body,mols,terms:val('terms').split(/[,，]/).map(s=>s.trim()).filter(Boolean)})
+ if(!persist()){db.pats.shift();return}patTab=0;pn=1;flt=0;q='';render();patDetail(0)}
+function patDetail(i){
+ let t=patList()[i],x=matchOne(t,i,cur);activePat=i
+ modal('权项核对 · '+t.id,spread('<h3>'+h(t.name)+'</h3>',risk(x))+
+ '<p>'+h((t.sim?'虚构示例 · ':'')+cur.id+'　'+(x.m.join(' / ')||'暂无明确线索'))+'</p>'+evidenceNote()+
+ row(t.sim?'':b('关联 SDF / CDX / SMI','uploadStruct('+i+')','','up'),t.sim?'':b('权项对照表','claimChart('+i+')','pri'),b('用 AI 整理权项','askModel()','link','ai'),/^[A-Z]{2}\d+[A-Z]\d?$/.test(t.id)?external(patURL(t.id),'查看原文'):'')+
+ '<div id="aiResult" class="chunk"></div>'+(t.mols?.length?'<h4>文献关联结构 · '+t.mols.length+'</h4><div class="molset">'+row(...t.mols.map((z,j)=>b('#'+(j+1)+' '+(sameGraph(analysis(z).g,analysis(cur).g)?'同连接图':z.raw.slice(0,19)),'partTab=1;partFilter=-1;patMol('+i+','+j+')','link')))+'</div>':'')+patSegments(t))
+}
+function claimChart(i,n=0){
+ let t=db.pats[i],cs=claims(t.body),d=t.reviews?.[cur.id]||{},s=cs[n],pieces=s.split(/[;；\n。]+/).map(x=>x.trim()).filter(Boolean),record=d.rows?.[n]||[]
+ modal('保护范围核对 · '+t.id+' / '+cur.id,note('按原文编号和分号辅助分段。逐项填写证据出处、限定条件及待核实内容。每段单独保存，不自动判断侵权。')+
+ '<div class="fields">'+field('law','法域和权项版本',d.law||'','如国家、授权公告号')+field('status','法律状态及核查日期',d.status||'','待查证')+'</div>'+
+ label('选择文字段（切换前请保存）','<select onchange="claimChart('+i+',+this.value)">'+cs.map((c,j)=>'<option value="'+j+'" '+(n===j?'selected':'')+'>'+(j+1)+' · '+h(c.slice(0,35))+'</option>').join('')+'</select>')+
+ pieces.map((p,j)=>'<div class="item"><div class="chunk">'+h(p)+'</div>'+select('cl'+j,['未核验','找到对应证据','存在差异','证据不足'],record[j]?.[0])+field('ev'+j,'证据与备注',record[j]?.[1]||'','权项、页码、实例号或证据缺口')+'</div>').join('')+
+ row(b('保存本段','saveChart('+[i,n,pieces.length].join(',')+')','pri'),b('导出已保存核对表','chartExport('+i+')'),b('返回文献','patDetail('+i+')')))
+}
+function saveChart(i,n,len){let t=db.pats[i];t.reviews??={};let d=t.reviews[cur.id]??={rows:{}};d.law=val('law');d.status=val('status');d.rows[n]=Array.from({length:len},(_,j)=>[val('cl'+j),val('ev'+j)]);if(persist())toast('已保存本段核对记录')}
+function chartExport(i){let t=db.pats[i],d=t.reviews?.[cur.id]||{};csv('权项对照_'+cur.id,[['文献','结构编号','法域与版本','状态与日期','段号','原文','复核情况','证据'],...claims(t.body).flatMap((s,n)=>s.split(/[;；\n。]+/).map(x=>x.trim()).filter(Boolean).map((p,j)=>[t.id,cur.id,d.law,d.status,n+1,p,...(d.rows?.[n]?.[j]||['未核验',''])]))])}
+const termSet=['heart|cardiac|心脏|心肌','liver|hepatic|肝','spleen|splenic|脾','lungs?|pulmonary|肺','kidneys?|renal|肾','brain|脑','muscle|肌肉','adipose|脂肪组织','bones?|skeletal|骨骼']
+function ranking(){
+ let nav='<div class="vnav">'+tabs(['分布记录','器官相关专利','预测与实测复核'],rankPage,'rankPage=@;pn=1;render()')+'</div>'
+ if(!rankPage)return nav+baseRanking()
+ let orgs=tabs(organs,organ,'organ=@;pn=1;render()')
+ if(rankPage===2)return nav+heading('预测与实测复核','查看归档预测与回填记录的偏差，模拟记录与本地测量分别统计。')+card(title('本机记录 · pKa 对照','chart')+metricAudit())+card(title('回填完整性','flask')+note('仅统计本机结构的非示例批次。不同时间、单位和分析条件需分别复核。')+table(['项目','数量'],[['本机实验批次',db.runs.filter(r=>!r.example&&!find(r.id)?.n).length],['具有完整分布读数',db.runs.filter(r=>!r.example&&!find(r.id)?.n&&bio(r)).length],['未填写单位或时间',db.runs.filter(r=>!r.example&&!find(r.id)?.n&&!r.unit).length]])+b('查看全部回填','go(5)','link'))+audit()
+ let o=organs[organ],reg=new RegExp(termSet[organ],'i'),a=db.pats.map((t,i)=>({t,i})).filter(x=>reg.test(x.t.name+' '+x.t.body))
+ return nav+heading('器官相关专利','检索本地文献中对「'+o+'」的提及。')+card(orgs+note('命中表示原文出现关键词，可能是背景、对照或安全性记录。不能据此推断器官选择性。未检索完整专利库。')+table(['文献编号','标题','提及位置','核实'],a.slice((pn-1)*16,pn*16).map(({t,i})=>[h(t.id),'<div class="wrap">'+h(t.name)+'</div>',reg.test(t.name)?'标题':'正文',b('查看原文段落','mentions('+i+')','link')]))+pager(a.length)+row(external(patSearch('"ionizable lipid" '+termSet[organ].split('|')[0].replace('?','')),'在 Google Patents 查公开文献'),b('前往专利库','go(2)','link')))
+}
+function mentions(i){let t=db.pats[i],reg=new RegExp(termSet[organ],'i'),a=claims(t.body).map((s,j)=>[s,j]).filter(([s])=>reg.test(s));modal(t.id+' · 关键词核对','<h3>'+h(t.name)+'</h3>'+a.map(([s,j])=>'<div class="item">第 '+(j+1)+' 段 <div class="chunk">'+h(s)+'</div></div>').join('')+(a.length?'':empty('仅标题提及')))}
+function metricAudit(){
+ let a=db.items.filter(d=>d.forecast&&Number.isFinite(db.pk[d.id])),errs=a.map(d=>Math.abs(d.forecast.value-db.pk[d.id]))
+ return note('预测值来自用户保存的外部报告，先登记预测再回填测量。仅作误差记录，不训练或优化模型。')+row(b('登记已有预测','logForecast()','pri'),tag('已配对 '+a.length),tag('平均绝对误差 '+(a.length?f(sum(errs)/a.length,3):'—'),'blue'))+table(['脂质','预测来源','预测 pKa','实测','实测 − 预测'],db.items.filter(d=>d.forecast).map(d=>[b(d.id,"view('"+d.id+"')",'link'),h(d.forecast.source),h(d.forecast.value),db.pk[d.id]??'待回填',db.pk[d.id]!=null?f(db.pk[d.id]-d.forecast.value,3):'—']))
+}
+function logForecast(){let a=db.items.filter(d=>!d.forecast&&db.pk[d.id]==null)
+ if(!a.length)return modal('登记已有预测',note('暂无未回填且未登记预测的本机结构。请先导入结构。')+b('导入结构','uploadStruct()','pri'))
+ modal('登记外部预测 · pKa',label('本机结构',select('fid',a.map(d=>d.id)))+field('fmodel','来源 / 模型版本')+field('fvalue','预测 pKa','','','number')+note('保存后锁定原预测值。实测值请在对应结构的实验工作台回填。')+b('保存原预测','storeForecast()','pri'))}
+function storeForecast(){let d=find(val('fid')),v=num(val('fvalue')),source=val('fmodel');if(!d||d.n||d.forecast||db.pk[d.id]!=null||!source||v===null)return toast('请核对预测信息');d.forecast={value:v,source,at:new Date().toISOString()};if(!persist()){delete d.forecast;return}closeBox();render()}
+
 render()
 
 
@@ -282,7 +604,7 @@ let d=find(r.id),p=pred(d),dt=dist(d),actual=bio(r)
 return [r.uid,r.id,...idx.slice(0,5).map(k=>readNum(r,'a'+k)==null?'—':f(+r['a'+k]-p[k],3)),actual?f(sum(actual.pct.map((v,i)=>Math.abs(v-dt.pct[i])))/9,2):'—']})
 return card(title('模拟预测与回填偏差','chart')+'<p>仅展示标记为示例的批次。初始值减去模拟预测值，器官列为九项占比的平均绝对偏差（百分点）。</p>'+table(['批次','脂质','粒径 nm','PDI','EE 百分点','Zeta mV','LNP pKa','器官占比偏差'],rows))
 }
-function patSegments(t){let sections=claims(t.body),frags=cur.parts.filter(x=>x!=='待确认'&&x.length>=3)
+function patSegments(t){let sections=claims(t.body),frags=identify(cur).filter(x=>x!=='待确认'&&x.length>=3)
 return sections.map((c,j)=>{
 let labels=frags.filter(s=>c.includes(s)),references=c.match(/(?:权利要求|claim)\s*\d+(?:\s*[至到或、-]\s*\d+)*/gi)||[]
 let lines=c.split(/[;；。\n]/).map(l=>l.trim()).filter(Boolean)
